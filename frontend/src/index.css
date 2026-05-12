@@ -1,0 +1,215 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 72 16% 96%;
+    --foreground: 220 18% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 22% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 22% 10%;
+    --primary: 46 92% 62%;
+    --primary-foreground: 222 24% 10%;
+    --secondary: 84 14% 92%;
+    --secondary-foreground: 220 22% 18%;
+    --muted: 80 13% 92%;
+    --muted-foreground: 220 10% 42%;
+    --accent: 48 95% 87%;
+    --accent-foreground: 220 22% 18%;
+    --destructive: 0 78% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 84 12% 84%;
+    --input: 84 12% 84%;
+    --ring: 45 90% 55%;
+    --radius: 0.28rem;
+    --sidebar-width: 276px;
+    --sidebar-bg: 84 16% 92%;
+    --sidebar-border: 84 12% 82%;
+    --topbar-height: 4rem;
+  }
+
+  .dark {
+    --background: 216 18% 6%;
+    --foreground: 213 18% 88%;
+    --card: 215 18% 9%;
+    --card-foreground: 213 18% 88%;
+    --popover: 215 18% 9%;
+    --popover-foreground: 213 18% 88%;
+    --primary: 212 89% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 16% 12%;
+    --secondary-foreground: 213 18% 84%;
+    --muted: 215 14% 11%;
+    --muted-foreground: 214 10% 64%;
+    --accent: 215 14% 14%;
+    --accent-foreground: 213 18% 86%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 13% 18%;
+    --input: 215 13% 18%;
+    --ring: 212 89% 65%;
+    --sidebar-bg: 217 24% 5%;
+    --sidebar-border: 215 14% 16%;
+  }
+
+  * {
+    @apply border-border box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", system-ui, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background:
+      radial-gradient(circle at 74% 7%, rgba(247, 201, 72, 0.28), transparent 30rem),
+      radial-gradient(circle at 10% 4%, rgba(99, 121, 92, 0.14), transparent 24rem),
+      hsl(var(--background));
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "IBM Plex Mono", monospace;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-lg border bg-card transition-colors duration-150;
+    border-color: hsl(var(--border));
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+  }
+
+  .glass-card:hover {
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
+  }
+
+  .glass-card-elevated {
+    @apply rounded-lg border bg-card;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    @apply fixed inset-y-0 left-0 z-40 flex flex-col border-r;
+    background: hsl(var(--sidebar-bg));
+    border-color: hsl(var(--sidebar-border));
+  }
+
+  .page-shell {
+    margin-left: var(--sidebar-width);
+    @apply min-h-screen flex flex-col;
+    background:
+      radial-gradient(circle at 80% 8%, rgba(247, 201, 72, 0.22), transparent 28rem),
+      linear-gradient(180deg, hsl(var(--background) / 0.96), hsl(var(--background) / 1)),
+      hsl(var(--background));
+  }
+
+  .section-header {
+    @apply flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between mb-6;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight text-foreground;
+  }
+
+  .section-subtitle {
+    @apply max-w-3xl text-sm leading-6 text-muted-foreground;
+  }
+
+  .privacy-badge {
+    @apply inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-medium;
+    @apply bg-emerald-500/10 text-emerald-700 border-emerald-500/20;
+  }
+
+  .skeleton {
+    @apply rounded-sm bg-muted;
+    background-size: 200% 100%;
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--muted-foreground) / 0.08) 50%,
+      hsl(var(--muted)) 75%
+    );
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  .score-badge {
+    @apply inline-flex items-center justify-center rounded-sm px-2.5 py-0.5 text-xs font-bold;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground;
+    @apply hover:brightness-95 active:translate-y-px transition-all duration-150;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-sm border bg-card px-4 py-2 text-sm font-medium text-foreground;
+    @apply hover:bg-accent hover:text-accent-foreground transition-all duration-150;
+  }
+
+  .text-gradient {
+    color: hsl(var(--foreground));
+  }
+
+  .card-hover {
+    @apply transition-all duration-150 hover:border-primary/40;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/30;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: hsl(var(--border));
+}
+
+.recharts-tooltip-wrapper {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.18));
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

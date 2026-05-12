@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicon SVG (inline brain icon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23F7C948'><path d='M9.5 2A6.5 6.5 0 0 0 3 8.5c0 2.06.97 3.9 2.47 5.09A4.49 4.49 0 0 0 9 22h6a4.49 4.49 0 0 0 3.53-7.41A6.5 6.5 0 0 0 14.5 2h-5Z'/></svg>" />
+    <meta name="theme-color" content="#F6F7F4" />
+
+    <!-- SEO -->
+    <title>SynapWork AI — Privacy-First Workforce Intelligence</title>
+    <meta name="description" content="SynapWork AI: AI-powered onboarding, workflow insights, bias-resistant evaluations, and privacy-safe analytics. Built for modern, ethical workplaces." />
+    <meta name="keywords" content="workforce intelligence, HR analytics, privacy-first, AI onboarding, performance evaluation, bias detection" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="SynapWork AI — Privacy-First Workforce Intelligence" />
+    <meta property="og:description" content="Explainable AI evaluations, bias detection, and privacy-safe team analytics." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <!-- Preconnect for Google Fonts performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Fonts: Inter + JetBrains Mono -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      (function () {
+        if (localStorage.getItem("synapwork_palette") !== "warm-light-v2") {
+          localStorage.setItem("synapwork_theme", "light");
+          localStorage.setItem("synapwork_palette", "warm-light-v2");
+        }
+        var t = localStorage.getItem("synapwork_theme");
+        if (t === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
